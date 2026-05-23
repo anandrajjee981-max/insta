@@ -1,0 +1,223 @@
+// Amoled Premium Variables
+$black-pure: #000000;
+$gray-surface: #0a0a0a; // Sleek nested dark card feel
+$gray-border: #1a1a1a; // Very thin premium line separator
+$white-pure: #ffffff;
+$text-secondary: #707070;
+$brand-red: #ff2f40;
+
+.app-feed-wrapper {
+  display: flex;
+  justify-content: center;
+  background-color: $black-pure;
+  min-height: 100vh;
+  padding: 24px 12px;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
+  color: $white-pure;
+}
+
+.premium-post-card {
+  background: $gray-surface;
+  width: 100%;
+  max-width: 450px;
+  border: 1px solid $gray-border;
+  border-radius: 20px; // Smooth modern rounded corners
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+  // Top Header Row
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+
+      .avatar-ring {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        overflow: hidden;
+        background: #111;
+        
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+
+      .user-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+
+        .username {
+          font-weight: 600;
+          font-size: 14px;
+          letter-spacing: -0.1px;
+          color: $white-pure;
+        }
+
+        .post-time {
+          font-size: 11px;
+          color: $text-secondary;
+        }
+      }
+    }
+
+    .option-trigger {
+      color: $text-secondary;
+      &:hover { color: $white-pure; }
+    }
+  }
+
+  // Media Window (Modern Vertical Aspect Ratio)
+  .card-media-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5; // Premium mobile-app viewport look
+    background-color: #020202;
+    overflow: hidden;
+    user-select: none;
+
+    .media-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    // Double tap splash center heart animation
+    .center-heart-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+      z-index: 3;
+
+      &.active {
+        animation: premium-heart-splash 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+  }
+
+  // Footer & Content Blocks
+  .card-footer {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    background: $gray-surface;
+
+    .interaction-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+
+      .primary-actions {
+        display: flex;
+        align-items: center;
+        gap: 18px; // Uniform premium gap
+      }
+    }
+
+    // High fidelity utility icons 
+    .btn-action-icon {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: $white-pure;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+
+      &:hover {
+        opacity: 0.75;
+      }
+
+      &:active {
+        transform: scale(0.9);
+      }
+
+      &.heart-btn.is-liked {
+        animation: premium-pop 0.3s ease-in-out;
+      }
+      
+      &.save-btn.is-saved {
+        color: $white-pure;
+        animation: premium-pop 0.3s ease-in-out;
+      }
+
+      &:disabled {
+        opacity: 0.5;
+      }
+    }
+
+    // Description text alignment
+    .caption-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+
+      .likes-indicator {
+        font-weight: 600;
+        font-size: 13.5px;
+        color: $white-pure;
+      }
+
+      .caption-text {
+        font-size: 13.5px;
+        line-height: 1.5;
+        margin: 0;
+        color: #e5e5e5;
+        word-wrap: break-word;
+
+        .author-name {
+          font-weight: 600;
+          margin-right: 8px;
+          color: $white-pure;
+        }
+      }
+    }
+  }
+}
+
+// Custom High-Fidelity App Animations
+@keyframes premium-heart-splash {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  20% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 1;
+  }
+  35% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes premium-pop {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+}

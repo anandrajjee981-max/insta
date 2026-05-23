@@ -1,0 +1,206 @@
+$breakpoint-desktop: 768px;
+$bg-color: #050505;                       // Deep premium obsidian black
+$border-color: rgba(255, 255, 255, 0.08); // Semi-transparent border
+$text-color: #f5f5f5;
+$active-gradient: linear-bezier(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+
+.nav-container {
+  position: fixed;
+  background-color: $bg-color;
+  border-color: $border-color;
+  border-style: solid;
+  display: flex;
+  z-index: 1000;
+  box-sizing: border-box;
+  color: $text-color;
+
+  // --- MOBILE (Bottom Bar) ---
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 54px;
+  border-width: 1px 0 0 0;
+  flex-direction: row;
+
+  .nav-logo { display: none; }
+
+  .nav-links {
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-item-wrapper { flex: 1; display: flex; justify-content: center; }
+
+  .nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #a8a8a8;
+    text-decoration: none;
+
+    &.active {
+      color: $text-color;
+      transform: scale(1.1);
+    }
+
+    .nav-icon svg { width: 24px; height: 24px; }
+    .label { display: none; }
+  }
+
+  // --- DESKTOP (Sleek Sidebar with Smooth Hover Reveal) ---
+  @media (min-width: $breakpoint-desktop) {
+    top: 0;
+    left: 0;
+    bottom: auto;
+    width: 76px; // Fixes layout shifting (Never pushes main content)
+    height: 100vh;
+    border-width: 0 1px 0 0;
+    flex-direction: column;
+    padding: 40px 14px;
+    overflow: hidden;
+    
+    // Smooth width change filter effect
+    transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+
+    // Hover expand action
+    &:hover {
+      width: 245px;
+      background-color: #0b0b0c; // Subtle shade shift when opened
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.5);
+
+      .logo-short { opacity: 0; transform: scale(0.8); }
+      .logo-full { opacity: 1; transform: scale(1); }
+
+      .nav-item {
+        padding-left: 16px;
+        .label {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+    }
+
+    .nav-logo {
+      display: block;
+      position: relative;
+      width: 100%;
+      height: 40px;
+      margin-bottom: 45px;
+
+      .logo-short {
+        position: absolute;
+        left: 16px;
+        font-weight: 900;
+        font-size: 20px;
+        letter-spacing: -1px;
+        background: linear-gradient(45deg, #f09433, #bc1888);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        transition: all 0.3s ease;
+      }
+
+      .logo-full {
+        position: absolute;
+        left: 16px;
+        font-family: 'Grand Hotel', cursive, sans-serif;
+        font-size: 24px;
+        opacity: 0;
+        transform: scale(0.9);
+        transform-origin: left center;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+
+    .nav-links {
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+    }
+
+    .nav-item-wrapper { width: 100%; }
+
+    .nav-item {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      height: 48px;
+      padding: 0;
+      border-radius: 12px;
+      color: #b3b3b3;
+      position: relative;
+      transition: all 0.25s ease;
+
+      // 🌟 COOL HOVER NEON GLOW EFFECTS
+      &:hover {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.05);
+        transform: translateX(4px); // Soft tilt layout push
+
+        .nav-icon svg {
+          transform: scale(1.12);
+          filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.3));
+        }
+      }
+
+      &.active {
+        color: #ffffff;
+        background: rgba(255, 255, 255, 0.08);
+        
+        // Active line glow indicator on left
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          width: 4px;
+          height: 16px;
+          background: linear-gradient(#f09433, #bc1888);
+          border-radius: 0 4px 4px 0;
+        }
+      }
+
+      .nav-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+
+        svg {
+          width: 22px;
+          height: 22px;
+          transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.2s;
+        }
+      }
+
+      .label {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+        opacity: 0;
+        white-space: nowrap;
+        transform: translateX(-8px);
+        transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+    }
+  }
+}
+
+// --- MAIN WRAPPER CONTENT (Zero layout shifting solution) ---
+.main-content {
+  padding-bottom: 70px;
+  min-height: 100vh;
+  transition: padding-left 0s; // Stops main layout shake 
+
+  @media (min-width: $breakpoint-desktop) {
+    padding-bottom: 0;
+    padding-left: 100px; // Always stays fixed. Nav expands overhead flawlessly.
+  }
+}
