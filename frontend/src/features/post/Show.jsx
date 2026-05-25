@@ -29,6 +29,7 @@ const Show = () => {
               caption={elem.caption} 
               profileimage={elem.user?.profileimage} 
               isliked = {elem.isliked}
+              issaved = {elem.issaved}
               id = {elem._id}
             />
           )

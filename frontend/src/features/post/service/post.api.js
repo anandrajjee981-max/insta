@@ -41,4 +41,19 @@ export async function newpost(imagesStateArray, caption) {
 
   return res.data;
 }
+export async function savepost(id){
+const res = await api.post(`/api/post/save/${id}`)
+return res.data
+
+}
+
+export async function allsavepost(){
+  const res = await api.get("/api/post/mysave")
+  return res.data
+
+}
+export async function savedelete(id){
+  const res = await api.delete(`/api/post/save-trash/${id}`)
+  return res.data
+}
 

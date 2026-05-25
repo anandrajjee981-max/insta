@@ -1,0 +1,161 @@
+// Instagram Premium Dark Mode Aesthetics Configuration
+$bg-dark: #000000;
+$card-bg-dark: #000000;
+$border-dark: #262626;
+$text-primary: #f5f5f5;
+$text-secondary: #a8a8a8;
+$font-stack: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+.instagram-dark-wrapper {
+  background-color: $bg-dark;
+  min-height: 100vh;
+  color: $text-primary;
+  font-family: $font-stack;
+  
+  .feed-loading-state {
+    text-align: center;
+    margin-top: 50px;
+    color: $text-secondary;
+    font-size: 14px;
+  }
+}
+
+.app-feed-container {
+  max-width: 470px;
+  margin: 0 auto;
+  padding: 20px 12px;
+  background-color: $bg-dark;
+}
+
+.instagram-dark-post {
+  background-color: $card-bg-dark;
+  border-bottom: 1px solid $border-dark;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  display: block;
+
+  // 1. Header Layout
+  .post-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px;
+
+    .profile-identity-group {
+      display: flex;
+      align-items: center;
+
+      .author-avatar-img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 12px;
+        border: 1px solid $border-dark;
+      }
+
+      .author-username-text {
+        font-weight: 600;
+        font-size: 14px;
+        color: $text-primary;
+        letter-spacing: -0.1px;
+      }
+    }
+
+    .options-action-trigger {
+      cursor: pointer;
+      color: $text-primary;
+      display: flex;
+      align-items: center;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.7;
+      }
+    }
+  }
+
+  // 2. Post Media Presentation
+  .post-media-frame {
+    width: 100%;
+    background-color: #050505;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid $border-dark;
+    margin: 4px 0;
+
+    .media-content-display {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 585px;
+      object-fit: cover;
+    }
+  }
+
+  // 3. Interactions Layout
+  .post-actions-interactive-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 4px 4px 4px;
+
+    .action-buttons-group-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .interaction-control-btn, .bookmark-save-toggle-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      color: $text-primary;
+      display: flex;
+      align-items: center;
+      transition: transform 0.1s ease, opacity 0.1s ease;
+
+      &:hover {
+        opacity: 0.6;
+      }
+
+      &:active {
+        transform: scale(0.95);
+      }
+    }
+    
+    .bookmark-save-toggle-btn.active-saved {
+      color: $text-primary;
+    }
+  }
+
+  // 4. Caption & Description Presentation
+  .post-metadata-caption-block {
+    margin-top: 8px;
+    padding: 0 4px;
+    font-size: 14px;
+    line-height: 18px;
+    color: $text-primary;
+    word-wrap: break-word;
+
+    .bold-author-tag {
+      font-weight: 600;
+      margin-right: 8px;
+      color: $text-primary;
+    }
+
+    .caption-body-text {
+      font-weight: 400;
+      color: #e0e0e0;
+    }
+  }
+}
+
+.feed-empty-state {
+  text-align: center;
+  margin-top: 8px;
+  color: $text-secondary;
+  font-size: 14px;
+  padding: 40px 0;
+}

@@ -4,6 +4,9 @@ import { PostContext } from "../post.context";
 import { like } from "../service/post.api";
 import { unlike } from "../service/post.api";
 import { newpost } from "../service/post.api";
+import { savepost } from "../service/post.api";
+import { allsavepost } from "../service/post.api";
+import { savedelete } from "../service/post.api";
 
 // FIX 1: Removed 'async' from the hook initialization
 export function usePost() {
@@ -86,13 +89,55 @@ async function handlesubmit(images, caption) {
     setLoading(false);
   }
 }
+async function handlesave(id){
+try{
+  setLoading(true)
+  const res = await savepost(id)
+  return res 
+}
+catch(err){
+  console.log(err)
+}
+finally{
+  setLoading(false)
+}
 
+}
+async function handleallsave(){
+  try{
+  setLoading(true)
+  const res = await allsavepost()
+  return res.save
+}
+catch(err){
+  console.log(err)
+}
+finally{
+  setLoading(false)
+}
+}
+async function handledelete(id){
+  try{
+  setLoading(true)
+  const res = await savedelete(id)
+  return res 
+}
+catch(err){
+  console.log(err)
+}
+finally{
+  setLoading(false)
+}
+}
   return {
     loading,
     handlepost,
     post ,
     handlelike,
     handleunlike ,
-    handlesubmit
+    handlesubmit ,
+    handlesave ,
+    handleallsave,
+    handledelete
   };
 }

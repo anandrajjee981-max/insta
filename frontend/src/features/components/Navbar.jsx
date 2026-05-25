@@ -11,7 +11,7 @@ const Navbar = () => {
     {
       id: 'home',
       label: 'Home',
-      path: '/home',
+      path: '/feed',
       icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>,
       activeIcon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 23h-6.001a1 1 0 0 1-1-1v-5.645a2.001 2.001 0 0 0-4 0V22a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V11a1 1 0 0 1 .342-.754l10-8.5a1.001 1.001 0 0 1 1.316 0l10 8.5a1 1 0 0 1 .342.754v11a1 1 0 0 1-1 1Z"></path></svg>
     },
@@ -31,8 +31,8 @@ const Navbar = () => {
     },
     {
       id: 'messages',
-      label: 'Messages',
-      path: '/messages',
+      label: 'save',
+      path: '/save',
       icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>,
       activeIcon: <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
     }

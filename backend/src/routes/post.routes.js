@@ -14,4 +14,6 @@ postrouter.get("/allfeed",identifyuser , postcontroller.getfeed)
 postrouter.post("/likes/:id", identifyuser, postcontroller.likes)
 postrouter.delete("/unlike/:id",identifyuser , postcontroller.unlike)
 postrouter.post("/save/:id",identifyuser , postcontroller.savepost)
+postrouter.get("/mysave",identifyuser , postcontroller.allsavedpost)
+postrouter.delete("/save-trash/:id", identifyuser , postcontroller.deletesave)
 module.exports = postrouter

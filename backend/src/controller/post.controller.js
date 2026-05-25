@@ -101,10 +101,10 @@ async function getfeed(req, res) {
 
     const user = req.user.id
 
-   const posts = await postmodel.find()
-    .sort({ _id: -1 })  // Sorts by newest first
-    .populate("user")   // Populates user data
-    .lean();            // Converts to plain JS objects for faster performance
+    const posts = await postmodel.find()
+        .sort({ _id: -1 })
+        .populate("user")
+        .lean();
 
     const finalposts = await Promise.all(
 
@@ -113,19 +113,25 @@ async function getfeed(req, res) {
             const isliked = await likesmodel.findOne({
                 likegiver: user,
                 post: post._id
-            })
+            });
+
+            const issaved = await savemodel.findOne({
+                username: user,
+                postsave: post._id
+            });
 
             return {
                 ...post,
-                isliked: Boolean(isliked)
-            }
+                isliked: Boolean(isliked),
+                issaved: Boolean(issaved)
+            };
         })
 
-    )
+    );
 
     res.status(200).json({
         posts: finalposts
-    })
+    });
 }
 async function likes(req, res) {
 
@@ -188,7 +194,7 @@ async function savepost(req, res) {
   try {
 
     const username = req.user.id
-    const postId = req.params.id
+    const postId = req.params.id 
 
     const checkPost = await postmodel.findById(postId)
 
@@ -228,6 +234,64 @@ async function savepost(req, res) {
 
   }
 }
+async function allsavedpost(req, res) {
+  try {
+    let user = req.user.id;
+    
+    // Change .populate("posts") to .populate("postsave")
+    let save = await savemodel.find({ username: user }).populate({
+        path: 'postsave',
+        populate: {
+          path: 'user',
+          select: 'username email profileimage' 
+        }
+      })
+
+    if (!save || save.length === 0) {
+      return res.status(404).json({
+        message: "no saved post found"
+      });
+    }
+
+    res.status(200).json({
+      message: "your saved post",
+      save
+    });
+  } catch (error) {
+    res.status(500).json({ message: "Server error", error: error.message });
+  }
+}
+async function deletesave(req, res) {
+  try {
+    const user = req.user.id;
+    const postsave = req.params.id;
+
+    // 1. Find the specific save document that belongs to BOTH this user AND this post
+    const check = await savemodel.findOne({
+      username: user,    // Must match the logged-in user
+      postsave: postsave // Must match the targeted post ID
+    });
+
+    if (!check) {
+      return res.status(404).json({
+        message: "No such saved post found for this user"
+      });
+    }
+
+    // 2. Delete using the actual document's _id found from the check above
+    await savemodel.findByIdAndDelete(check._id); 
+
+    return res.status(200).json({
+      message: "Deleted successfully"
+    });
+
+  } catch (error) {
+    return res.status(500).json({
+      message: "Internal server error",
+      error: error.message
+    });
+  }
+}
 
 
 module.exports = {
@@ -237,5 +301,7 @@ module.exports = {
   getfeed ,
   likes ,
   unlike , 
-  savepost
+  savepost ,
+  allsavedpost ,
+  deletesave
 }

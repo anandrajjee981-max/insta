@@ -7,8 +7,11 @@ username :{
 },
 postsave :{
     type : mongoose.Schema.Types.ObjectId,
-    ref: "posts",
+    ref: "post",
     required : [true , "post req"]
+},
+postsaver:{
+    type : String 
 }
 
 
